@@ -54,5 +54,6 @@
     }
   },
   "awaySummaryEnabled": false,
+  "cleanupPeriodDays": 20,
   "theme": "auto"
 }

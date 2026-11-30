@@ -184,8 +184,10 @@ Claude Code's global rules, `claude/CLAUDE.md`, are linked to
 `CLAUDE.md` that differs is kept as `CLAUDE.md.backup`.
 
 Claude Code's user settings (model, effort, subagent model, permission
-denies, plugin toggles) live in `claude/settings.json`. `claude/install.sh`
-merges them into `~/.claude/settings.json` with `jq` rather than linking,
+denies, plugin toggles, and `cleanupPeriodDays: 20`, which deletes session
+history older than 20 days at startup) live in `claude/settings.json`.
+`claude/install.sh` merges them into `~/.claude/settings.json` with `jq`
+rather than linking,
 since Claude Code rewrites that file itself. Keys set in the repo win
 (arrays such as `permissions.deny` are replaced whole); keys that exist only
 locally, like permissions approved during a session, are kept. The previous
