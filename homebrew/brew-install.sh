@@ -45,6 +45,7 @@ COMMON_PACKAGES=(
   exiftool
   pwgen
   fzf
+  jq
   gh
   cloudflared
   the_silver_searcher

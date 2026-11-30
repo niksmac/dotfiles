@@ -1,0 +1,58 @@
+{
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(brew install --cask chromium:*)",
+      "Bash(brew install chromium:*)",
+      "Bash(bun add playwright:*)",
+      "Bash(bunx playwright:*)",
+      "Bash(npm i -D @playwright/test:*)",
+      "Bash(npm i -D playwright:*)",
+      "Bash(npm i playwright:*)",
+      "Bash(npm i puppeteer:*)",
+      "Bash(npm install -D playwright:*)",
+      "Bash(npm install @playwright/test:*)",
+      "Bash(npm install playwright:*)",
+      "Bash(npm install puppeteer:*)",
+      "Bash(npx -y playwright:*)",
+      "Bash(npx @playwright/test:*)",
+      "Bash(npx playwright:*)",
+      "Bash(npx puppeteer:*)",
+      "Bash(pip install playwright:*)",
+      "Bash(pip3 install playwright:*)",
+      "Bash(pipx install playwright:*)",
+      "Bash(playwright:*)",
+      "Bash(pnpm add -D @playwright/test:*)",
+      "Bash(pnpm add -D playwright:*)",
+      "Bash(pnpm add @playwright/test:*)",
+      "Bash(pnpm add playwright:*)",
+      "Bash(pnpm add puppeteer:*)",
+      "Bash(pnpm dlx playwright:*)",
+      "Bash(pnpm exec playwright:*)",
+      "Bash(uv pip install playwright:*)",
+      "Bash(yarn add playwright:*)"
+    ]
+  },
+  "model": "opus",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "enabledPlugins": {
+    "cc-plugin-telemetry@builtin": false,
+    "carta-investors@synced": false,
+    "agent-memory@synced": false
+  },
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
+  "awaySummaryEnabled": false,
+  "theme": "auto"
+}

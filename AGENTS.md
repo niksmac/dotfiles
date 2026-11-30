@@ -89,7 +89,7 @@ aliases and packages. The repo is **public**.
 | `misc/` | Fonts; Monaco as a gitignored local copy (Apple licence) | `~/Library/Fonts` / `~/.local/share/fonts` |
 | `openlogi/` | OpenLogi (MX Mechanical Mini, MX Anywhere 3S) | `~/.config/openlogi` → `openlogi/` |
 | `toshy/` | Toshy: macOS shortcuts on Linux (Linux only) | slices in `~/.config/toshy/toshy_config.py` |
-| `claude/` | Claude Code global rules (`CLAUDE.md` for all projects) | `~/.claude/CLAUDE.md` |
+| `claude/` | Claude Code global rules (`CLAUDE.md` for all projects) and user settings | `~/.claude/CLAUDE.md` (link), `~/.claude/settings.json` (merged with `jq`) |
 | `opencode/` | OpenCode config and commands | `~/.config/opencode` |
 | `skills/` | Agent skills shared by Claude Code, OpenCode, Hermes | each agent's skills dir |
 | `homebrew/`, `init/` | Homebrew / Linuxbrew and the package list | — |

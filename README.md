@@ -183,6 +183,16 @@ Claude Code's global rules, `claude/CLAUDE.md`, are linked to
 `claude/install.sh`. Edit the file in this repo; an existing local
 `CLAUDE.md` that differs is kept as `CLAUDE.md.backup`.
 
+Claude Code's user settings (model, effort, subagent model, permission
+denies, plugin toggles) live in `claude/settings.json`. `claude/install.sh`
+merges them into `~/.claude/settings.json` with `jq` rather than linking,
+since Claude Code rewrites that file itself. Keys set in the repo win
+(arrays such as `permissions.deny` are replaced whole); keys that exist only
+locally, like permissions approved during a session, are kept. The previous
+file is saved as `settings.json.backup` whenever the merge changes it.
+Change shared settings in the repo and re-run `claude/install.sh`; a change
+made with `/config` or `/model` stays local until copied into the repo.
+
 In zsh, `claude` is wrapped by `functions/claude`: bare `claude` and
 `claude agents` open the agent view listing only the sessions started under
 the current directory (Claude Code's default is every folder). Type a prompt
