@@ -11,6 +11,11 @@
 - Create a new branch outside a worktree only when the user explicitly asks for one.
 - A project's own AGENTS.md/CLAUDE.md rule on worktrees or branches overrides this section.
 
+## Subagents
+
+- Tell every subagent not to run repo-wide git commands (`git add -A`, commit, stash, checkout, reset, rebase). It reports the files it changed; the main session stages and commits them.
+- Subagents that edit files at the same time each own a separate set of files. If their files must overlap, give each its own worktree (an exception to the worktree rule above).
+
 ## Choices: number them
 
 - When asking the user to pick between options, number them (1, 2, 3) with the time or cost of each, so they can answer with a number.
