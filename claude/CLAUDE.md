@@ -26,10 +26,16 @@
 - Use WebFetch for large HTML pages where only a summary or one specific fact is needed; its short answer keeps the context small.
 - Neither handles JavaScript-rendered pages. Say so instead of falling back to a headless browser (see above).
 
+## Search: ag, not grep
+
+- Search files and code with `ag` (the_silver_searcher, installed on macOS and Linux), not `grep -r`: `ag 'pattern' dir`, `ag -l pattern` (file names only), `ag -w`, `ag -i`, `ag --ts pattern` (by file type), `ag -G '\.zsh$' pattern` (path regex, not a glob).
+- `ag` skips files in `.gitignore` and binary files. Add `-u` to search everything, or `--hidden` for dotfiles.
+- `grep` is still fine for filtering one command's output (`cmd | grep x`) or when you need a grep-only flag such as `-x`.
+
 ## Shell: the Bash tool runs zsh, not bash
 
 Commands run in zsh 5.9 with `nomatch` and `equals` on and `shwordsplit` off, so bash habits break:
-- Quote every glob meant for another program, or zsh aborts the whole command with "no matches found": `grep -r --include='*.ts'`, `find . -name '*.mp4'`, `git ls-files '*.py'`, `rsync --exclude='*.tmp'`.
+- Quote every glob meant for another program, or zsh aborts the whole command with "no matches found": `find . -name '*.mp4'`, `git ls-files '*.py'`, `rsync --exclude='*.tmp'`.
 - Loops over a glob that may match nothing (`for f in dir/*`, `dir/.[!.]*`) also abort. Use `(setopt null_glob; for f in dir/*; do …; done)`, or run the block in bash. The zsh `(N)` qualifier does not work here (bareglobqual is off).
 - A word starting with `=` expands to a command path: `echo =====` fails with "==== not found". Quote it (`echo '====='`) or use `-----` as a separator.
 - Unquoted `$var` is not word-split: `for x in $list` loops once. Use `${=list}`, an array, or bash.

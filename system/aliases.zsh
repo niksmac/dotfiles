@@ -22,7 +22,12 @@ then
 fi
 
 # Files & disk
-alias cp="cp -i" # confirm before overwriting something
+# Confirm before overwriting, but only for a person at a terminal. An agent's
+# shell (Claude Code sets CLAUDECODE; others have no tty) gets no prompt, so
+# cp -i would answer "no" and silently leave the file unchanged.
+if [[ -t 0 && -z $CLAUDECODE ]]; then
+  alias cp="cp -i"
+fi
 alias df='df -h'
 alias tree='tree -I node_modules'
 if [ "$IS_LINUX" = true ]; then
