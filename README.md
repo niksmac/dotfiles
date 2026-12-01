@@ -184,8 +184,8 @@ Claude Code's global rules, `claude/CLAUDE.md`, are linked to
 `CLAUDE.md` that differs is kept as `CLAUDE.md.backup`.
 
 Claude Code's user settings (model, effort, subagent model, permission
-denies, plugin toggles, `cleanupPeriodDays: 20`, which deletes session
-history older than 20 days at startup, and
+denies, plugin toggles, `cleanupPeriodDays: 10`, which deletes session
+history older than 10 days at startup, and
 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, which turns off error
 reports, telemetry, auto-updates, `/feedback` and feature-flag checks) live
 in `claude/settings.json`.
