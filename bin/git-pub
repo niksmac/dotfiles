@@ -23,6 +23,9 @@ Version source:
   package.json   npm version <bump> (commit + tag by npm); any npm version
                  argument works here
   pubspec.yaml   bumps x.y.z by <bump>; a +N build number goes up by 1
+  Cargo.toml     bumps x.y.z in [package] (or [workspace.package]) by
+                 <bump>; a tracked Cargo.lock is refreshed with
+                 cargo update --workspace
 
 Pub workspace members:
   Each path in the root pubspec's `workspace:` list whose pubspec has a
@@ -84,6 +87,13 @@ bump_xyz() {
   }' OFS=.
 }
 
+# Prints the version in [package] or [workspace.package] of the Cargo.toml
+# on stdin.
+cargo_version() {
+  awk '/^\[/ { p = ($0 ~ /^\[(workspace\.)?package\]/) }
+       p && /^version *=/ { gsub(/^version *= *"|".*/, ""); print; exit }'
+}
+
 # Lists the paths in the `workspace:` list of the pubspec on stdin.
 ws_members() {
   sed -n '/^workspace:/,/^[^ ]/s/^ *- *//p' | tr -d "\"'"
@@ -93,6 +103,7 @@ ws_members() {
 version_at() {
   case "$2" in
     *.json) git show "$1:$2" 2>/dev/null | sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' ;;
+    *.toml) git show "$1:$2" 2>/dev/null | cargo_version ;;
     *)      git show "$1:$2" 2>/dev/null | sed -n 's/^version: *\([^ #]*\).*/\1/p' | tr -d "\"'" ;;
   esac | head -n 1
 }
@@ -130,8 +141,23 @@ git merge "$dev" -m "Merge branch $dev"
 before=$(git rev-parse HEAD)
 manifest=package.json
 
-npm version "$bump" --force -m "Version %s" 2>/dev/null || {
-  [ -f pubspec.yaml ] || { echo "No package.json or pubspec.yaml found" >&2; exit 1; }
+npm version "$bump" --force -m "Version %s" 2>/dev/null || if [ ! -f pubspec.yaml ] && [ -f Cargo.toml ]; then
+  manifest=Cargo.toml
+  version=$(cargo_version < Cargo.toml | sed -n 's/^\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p')
+  [ -n "$version" ] || { echo "No version found in [package] or [workspace.package] of Cargo.toml" >&2; exit 1; }
+  new_version=$(bump_xyz "$version" "$bump")
+  awk -v v="$new_version" '/^\[/ { p = ($0 ~ /^\[(workspace\.)?package\]/) }
+    p && !done && /^version *=/ { $0 = "version = \"" v "\""; done = 1 } 1' Cargo.toml > Cargo.toml.tmp &&
+    cat Cargo.toml.tmp > Cargo.toml && rm Cargo.toml.tmp
+  git add Cargo.toml
+  if git ls-files --error-unmatch Cargo.lock >/dev/null 2>&1; then
+    cargo update --workspace --quiet || { echo "cargo update failed; Cargo.lock not refreshed" >&2; exit 1; }
+    git add Cargo.lock
+  fi
+  git commit -m "Version $new_version"
+  git tag "v$new_version"
+else
+  [ -f pubspec.yaml ] || { echo "No package.json, pubspec.yaml or Cargo.toml found" >&2; exit 1; }
   manifest=pubspec.yaml
 
   version=$(sed -n 's/^version: *\([0-9]*\.[0-9]*\.[0-9]*\)/\1/p' pubspec.yaml | head -n 1)
@@ -164,7 +190,7 @@ npm version "$bump" --force -m "Version %s" 2>/dev/null || {
 
   git commit -m "Version $new_version${summary:+ (${summary#, })}"
   git tag "v${new_version%%+*}"
-}
+fi
 git push && git push --tags
 git checkout "$dev"
 if [ "$back" = true ]; then
