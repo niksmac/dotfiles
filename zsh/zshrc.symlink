@@ -166,3 +166,6 @@ if [[ -f $HOME/.local/share/no-agent-summary.js && $BUN_OPTIONS != *"$bun_preloa
   export BUN_OPTIONS="${BUN_OPTIONS:+$BUN_OPTIONS }$bun_preload"
 fi
 unset bun_preload
+
+# CUDA toolkit
+export PATH="/usr/local/cuda/bin:$PATH"
